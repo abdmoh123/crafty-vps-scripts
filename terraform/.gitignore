@@ -1,0 +1,6 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate*
+
+# Used for secret variables
+terraform.tfvars
