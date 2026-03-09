@@ -1,0 +1,6 @@
+[tools]
+"npm:@ansible/ansible-language-server" = "latest"
+uv = "latest"
+
+[settings]
+python.uv_venv_auto = "create|source"

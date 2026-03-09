@@ -1,0 +1,11 @@
+---
+argument_specs:
+  main:
+    short_description: Main entrypoint for setting crafty controller
+    options:
+      crafty_folder:
+        type: "str"
+        required: false
+        default: "/mnt/minecraft"
+        description:
+          - "The directory where crafty controller's data will be stored."

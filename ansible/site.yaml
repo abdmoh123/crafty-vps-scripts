@@ -1,0 +1,6 @@
+---
+- name: Install and run crafty controller
+  hosts: ampere1
+  roles:
+    - crafty
+  tags: [always, docker, crafty]

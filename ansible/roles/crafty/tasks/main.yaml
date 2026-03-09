@@ -1,0 +1,54 @@
+---
+- name: Ensure crafty controller mount folder exists
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}"
+    mode: "0755"
+    state: directory
+
+- name: Create backups folder for the crafty controller container
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}/backups"
+    force: true
+    mode: "0755"
+    state: directory
+
+- name: Create logs folder for the crafty controller container
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}/logs"
+    force: true
+    mode: "0755"
+    state: directory
+
+- name: Create servers folder for the crafty controller container
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}/servers"
+    force: true
+    mode: "0755"
+    state: directory
+
+- name: Create config folder for the crafty controller container
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}/config"
+    force: true
+    mode: "0755"
+    state: directory
+
+- name: Create import folder for the crafty controller container
+  ansible.builtin.file:
+    path: "{{ crafty_folder }}/import"
+    force: true
+    mode: "0755"
+    state: directory
+
+- name: Copy docker compose
+  ansible.builtin.template:
+    src: "docker-compose.j2"
+    dest: "{{ crafty_folder }}/docker-compose.yaml"
+    mode: "0644"
+
+- name: Run docker compose up
+  community.docker.docker_compose_v2:
+    project_name: uptime-kuma
+    project_src: "{{ crafty_folder }}"
+    timeout: 10
+    state: present

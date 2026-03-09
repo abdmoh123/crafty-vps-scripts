@@ -1,0 +1,16 @@
+---
+- name: Installs docker and docker compose if they doesn't exist (ubuntu)
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+    update_cache: true
+    state: present
+  become: true
+
+- name: Add user to docker group - {{ ansible_user }}
+  ansible.builtin.user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true
+  become: true
