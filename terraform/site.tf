@@ -217,8 +217,8 @@ resource "oci_core_instance" "ampere_instance" {
     ssh_authorized_keys = file(var.ssh_key_path)
     user_data = base64encode(<<-EOF
       #!/bin/bash
-      sudo apt update -y && sudo apt upgrade -y
-      sudo apt install -y git fail2ban docker.io curl
+      sudo apt update && sudo apt upgrade -y
+      sudo apt install -y git fail2ban curl
 
       curl -fsSL https://get.docker.com | sh
       sudo usermod -aG docker ubuntu
