@@ -110,6 +110,16 @@ resource "oci_core_security_list" "main_sl" {
     }
   }
 
+  # Allow Simple Voice chat ports
+  ingress_security_rules {
+    protocol = "17" # UDP
+    source = "0.0.0.0/0"
+    tcp_options {
+      min = 24450
+      max = 24460
+    }
+  }
+
   # Allow Minecraft Bedrock port (UDP)
   ingress_security_rules {
     protocol = "17" # UDP
