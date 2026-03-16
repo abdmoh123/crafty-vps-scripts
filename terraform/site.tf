@@ -81,7 +81,6 @@ resource "oci_core_security_list" "main_sl" {
       max = 80
     }
   }
-
   # Allow HTTPS
   ingress_security_rules {
     protocol = "6" # TCP
@@ -97,8 +96,8 @@ resource "oci_core_security_list" "main_sl" {
     protocol = "6" # TCP
     source   = "0.0.0.0/0"
     tcp_options {
-      min = 25500
-      max = 25600
+      min = 25560
+      max = 25670
     }
   }
   # Allow Minecraft port (UDP)
@@ -106,8 +105,8 @@ resource "oci_core_security_list" "main_sl" {
     protocol = "17" # UDP
     source   = "0.0.0.0/0"
     udp_options {
-      min = 25500
-      max = 25600
+      min = 25560
+      max = 25570
     }
   }
 
@@ -116,8 +115,8 @@ resource "oci_core_security_list" "main_sl" {
     protocol = "17" # UDP
     source   = "0.0.0.0/0"
     udp_options {
-      min = 19132
-      max = 19132
+      min = 19130
+      max = 19140
     }
   }
 
