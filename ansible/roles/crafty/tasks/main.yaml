@@ -48,7 +48,7 @@
 
 - name: Run docker compose up
   community.docker.docker_compose_v2:
-    project_name: uptime-kuma
+    project_name: crafty
     project_src: "{{ crafty_folder }}"
     timeout: 10
     state: present
