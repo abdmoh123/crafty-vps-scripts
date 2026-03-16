@@ -139,15 +139,6 @@ resource "oci_core_security_list" "main_sl" {
       max = 8443
     }
   }
-  # Allow crafty controller DYNMAP
-  ingress_security_rules {
-    protocol = "6" # TCP
-    source   = "0.0.0.0/0"
-    tcp_options {
-      min = 8123
-      max = 8123
-    }
-  }
 }
 
 # Setup compute instance's IP range
