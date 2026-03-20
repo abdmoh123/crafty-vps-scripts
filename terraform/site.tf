@@ -114,7 +114,7 @@ resource "oci_core_security_list" "main_sl" {
   ingress_security_rules {
     protocol = "17" # UDP
     source = "0.0.0.0/0"
-    tcp_options {
+    udp_options {
       min = 24450
       max = 24460
     }
